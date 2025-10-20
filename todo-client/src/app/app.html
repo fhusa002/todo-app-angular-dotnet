@@ -1,0 +1,19 @@
+<main class="container">
+  <h1>My To-Do List</h1>
+
+  <form (submit)="addItem()">
+    <input
+      type="text"
+      placeholder="Add a new task…"
+      [(ngModel)]="newTask"
+      name="task" />
+    <button type="submit">Add</button>
+  </form>
+
+  <ul>
+    <li *ngFor="let item of todoList">
+      {{ item.title }}
+      <button (click)="deleteItem(item.id)">Delete</button>
+    </li>
+  </ul>
+</main>
